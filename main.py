@@ -20,7 +20,7 @@ food = Food()
 scoreboard = Scoreboard()
 while zycie:
     screen.update()
-    time.sleep(0.05)
+    time.sleep(0.1)
 
     snake.move()
 
@@ -30,14 +30,14 @@ while zycie:
         scoreboard.adding_score()
 
     if snake.head.xcor() > 290 or snake.head.xcor() < -290 or snake.head.ycor() > 290 or snake.head.ycor() < -290:
-        zycie = False
-        scoreboard.game_over()
+        scoreboard.reset()
+        snake.reset()
+
 
     for snake_parts in snake.wonsz[1:]:
         if snake.head.distance(snake_parts) < 10:
-            zycie = False
-            scoreboard.game_over()
-
+            scoreboard.reset()
+            snake.reset()
 
 
 screen.exitonclick()
