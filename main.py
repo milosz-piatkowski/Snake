@@ -9,15 +9,18 @@ screen.bgcolor("lightgreen")
 screen.title("Snake game")
 screen.listen()
 screen.tracer(0)
-
+food = Food()
 snake = Snake()
+scoreboard = Scoreboard()
 screen.onkey(snake.turn_left, "Left")
 screen.onkey(snake.turn_right, "Right")
 screen.onkey(snake.move_with_w, "Up")
 screen.onkey(snake.move_with_s, "Down")
+
+
+
+
 zycie = True
-food = Food()
-scoreboard = Scoreboard()
 while zycie:
     screen.update()
     time.sleep(0.1)
